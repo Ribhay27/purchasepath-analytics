@@ -1,8 +1,10 @@
 -- PurchasePath: clean event model
 
--- Preview the main funnel events with user, session, device, and country fields
+-- Add readable timestamps so events can be ordered within each user session
 
 SELECT
+    PARSE_DATE('%Y%m%d', event_date) AS event_date,
+    TIMESTAMP_MICROS(event_timestamp) AS event_timestamp,
     event_name,
     user_pseudo_id AS user_id,
     device.category AS device,
@@ -24,5 +26,10 @@ WHERE
         'begin_checkout',
         'purchase'
     )
+
+ORDER BY
+    user_id,
+    session_id,
+    event_timestamp
 
 LIMIT 100;
